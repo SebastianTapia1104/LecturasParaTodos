@@ -25,18 +25,19 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
 
 
   Lecturas para Todos
-    √ muestra el catálogo, las copias y un máximo de diez novelas (1276ms)
-    √ filtra por género y oculta el resto de los estantes (598ms)
-    √ abre un libro y muestra ISBN, lectores y fechas de préstamo (593ms)
-    √ muestra un libro agotado con las dos personas que lo tienen (578ms)
-    √ reúne en Lectores el nombre y los libros que cada persona tiene (701ms)
+    √ muestra el catálogo, las copias y un máximo de diez novelas (1585ms)
+    √ filtra por género y oculta el resto de los estantes (733ms)
+    √ abre un libro y muestra ISBN, lectores y fechas de préstamo (681ms)
+    √ muestra un libro agotado con las dos personas que lo tienen (637ms)
+    √ reúne en Lectores el nombre y los libros que cada persona tiene (789ms)
+    √ busca un libro y un lector por nombre (1631ms)
 --------------------|---------|----------|---------|---------|-------------------
 File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 --------------------|---------|----------|---------|---------|-------------------
-All files           |   77.14 |    70.14 |   82.17 |   78.62 |                   
- src                |   86.95 |    78.94 |      96 |   87.71 |                   
+All files           |   78.26 |    69.91 |   84.34 |   79.69 |                   
+ src                |   85.89 |       75 |   96.55 |   87.69 |                   
   App.js            |     100 |    92.85 |     100 |     100 | 110               
-  formato.js        |   79.06 |    70.83 |   93.33 |   78.78 | 27-32,50          
+  formato.js        |   78.84 |    67.64 |   94.73 |   80.48 | 47-53,75          
  src/api            |   71.87 |    73.68 |     100 |   71.87 |                   
   base.js           |     100 |       50 |     100 |     100 | 5-6               
   libros.js         |   63.63 |       50 |     100 |   63.63 | 9,12,18,21        
@@ -44,11 +45,12 @@ All files           |   77.14 |    70.14 |   82.17 |   78.62 |
   validacion.js     |     100 |    94.87 |     100 |     100 | 40-41             
  src/apollo         |   66.66 |       50 |      50 |   66.66 |                   
   cliente.js        |   66.66 |       50 |      50 |   66.66 | 6,20,27,31,35     
- src/componentes    |   78.12 |    81.33 |      72 |   79.66 |                   
-  Catalogo.js       |      80 |    83.33 |   77.77 |   86.36 | 25-30,60          
+ src/componentes    |   80.88 |    81.25 |   77.41 |   81.53 |                   
+  Busqueda.js       |     100 |      100 |     100 |     100 |                   
+  Catalogo.js       |   84.61 |    83.33 |   83.33 |    87.5 | 26-31,69          
   DetalleLibro.js   |      75 |     87.5 |      60 |   73.33 | 20-25,30,69       
   Estados.js        |      50 |        0 |      50 |      50 | 8,38              
-  Lectores.js       |   82.35 |    83.33 |   83.33 |   81.25 | 46-51,60          
+  Lectores.js       |   83.33 |     82.6 |   85.71 |   83.33 | 48-53,64          
   Portada.js        |     100 |      100 |     100 |     100 |                   
  src/graphql        |     100 |      100 |     100 |     100 |                   
   consultas.js      |     100 |      100 |     100 |     100 |                   
@@ -57,36 +59,36 @@ All files           |   77.14 |    70.14 |   82.17 |   78.62 |
  src/mocks          |   95.45 |    66.66 |   91.66 |     100 |                   
   datos.js          |     100 |      100 |    87.5 |     100 |                   
   handlers.js       |      90 |       50 |     100 |     100 | 6                 
- src/store          |   59.37 |       10 |   57.89 |   65.51 |                   
-  filtroSlice.js    |      75 |      100 |      50 |      75 | 11                
+ src/store          |    60.6 |       10 |    61.9 |   66.66 |                   
+  filtroSlice.js    |   83.33 |      100 |      75 |   83.33 | 17                
   librosSlice.js    |   62.96 |       10 |    62.5 |   70.83 | 8,18-19,30,45-47  
   prestamosSlice.js |   62.96 |       10 |    62.5 |   70.83 | 8,18-19,30,45-47  
   store.js          |   16.66 |      100 |       0 |   16.66 | 15-19             
 --------------------|---------|----------|---------|---------|-------------------
 
 =============================== Coverage summary ===============================
-Statements   : 77.14% ( 216/280 )
-Branches     : 70.14% ( 148/211 )
-Functions    : 82.17% ( 83/101 )
-Lines        : 78.62% ( 195/248 )
+Statements   : 78.26% ( 234/299 )
+Branches     : 69.91% ( 158/226 )
+Functions    : 84.34% ( 97/115 )
+Lines        : 79.69% ( 212/266 )
 ================================================================================
-    √ explica una ruta que no existe y conserva el filtro al volver de una ficha (747ms)
+    √ explica una ruta que no existe y conserva el filtro al volver de una ficha (803ms)
 
 
-  6 passing (5s)
+  7 passing (8s)
 
 
   (Results)
 
   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
-  │ Tests:        6                                                                                │
-  │ Passing:      6                                                                                │
+  │ Tests:        7                                                                                │
+  │ Passing:      7                                                                                │
   │ Failing:      0                                                                                │
   │ Pending:      0                                                                                │
   │ Skipped:      0                                                                                │
   │ Screenshots:  0                                                                                │
   │ Video:        false                                                                            │
-  │ Duration:     5 seconds                                                                        │
+  │ Duration:     7 seconds                                                                        │
   │ Spec Ran:     lecturas.cy.js                                                                   │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
 
@@ -98,7 +100,7 @@ Lines        : 78.62% ( 195/248 )
 
        Spec                                              Tests  Passing  Failing  Pending  Skipped  
   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
-  │ ✔  lecturas.cy.js                           00:05        6        6        -        -        - │
+  │ ✔  lecturas.cy.js                           00:07        7        7        -        -        - │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
-    ✔  All specs passed!                        00:05        6        6        -        -        -  
+    ✔  All specs passed!                        00:07        7        7        -        -        -  
 

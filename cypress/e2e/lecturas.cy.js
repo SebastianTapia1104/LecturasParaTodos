@@ -2,7 +2,7 @@
 // Cypress recorre la biblioteca como lo haría una persona.
 // MSW responde el catálogo REST y los préstamos GraphQL.
 
-const inicio = '/lecturas-Sebastian-Tapia-PFY2202/';
+const inicio = '/LecturasParaTodos/';
 
 describe('Lecturas para Todos', () => {
   it('muestra el catálogo, las copias y un máximo de diez novelas', () => {
@@ -60,6 +60,19 @@ describe('Lecturas para Todos', () => {
     cy.contains('h2 a', 'Ana Salazar').click();
     cy.contains('h1', 'Ana Salazar').should('be.visible');
     cy.contains('a', 'Los miserables').should('be.visible');
+  });
+
+  it('busca un libro y un lector por nombre', () => {
+    cy.visit(inicio);
+    cy.contains('h3', 'Cuento de Navidad').should('be.visible');
+    cy.get('input[placeholder="Buscar un libro por nombre"]').type('cascanueces');
+    cy.contains('h3', 'El cascanueces').should('be.visible');
+    cy.contains('1 de 1 libros').should('be.visible');
+    cy.contains('h3', 'Cuento de Navidad').should('not.exist');
+    cy.visit(`${inicio}lectores`);
+    cy.get('input[placeholder="Buscar un lector por nombre"]').type('Ana');
+    cy.contains('h2', 'Ana Salazar').should('be.visible');
+    cy.contains('h2', 'Bruno Peña').should('not.exist');
   });
 
   it('explica una ruta que no existe y conserva el filtro al volver de una ficha', () => {

@@ -137,6 +137,34 @@ test('la página de lectores avisa si los préstamos fallan y reintentar los rec
   expect(await screen.findByRole('heading', { level: 1, name: 'Lectores y préstamos' })).toBeInTheDocument();
 });
 
+test('la búsqueda por nombre filtra libros y lectores, y se conserva al volver', async () => {
+  mostrar();
+  const libros = await screen.findByRole('searchbox', { name: 'Buscar un libro por nombre' });
+  await userEvent.type(libros, 'cascanueces');
+  expect(screen.getByRole('heading', { name: 'El cascanueces' })).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Cuento de Navidad' })).not.toBeInTheDocument();
+  expect(screen.getByText('1 de 1 libros')).toBeInTheDocument();
+
+  await userEvent.click(screen.getByRole('heading', { name: 'El cascanueces' }));
+  expect(await screen.findByRole('heading', { level: 1, name: 'El cascanueces' })).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('link', { name: 'Volver al catálogo' }));
+  expect(screen.getByRole('searchbox', { name: 'Buscar un libro por nombre' })).toHaveValue('cascanueces');
+
+  const caja = screen.getByRole('searchbox', { name: 'Buscar un libro por nombre' });
+  await userEvent.clear(caja);
+  await userEvent.type(caja, 'zzzz');
+  expect(screen.getByText('Ningún libro coincide con «zzzz».')).toBeInTheDocument();
+
+  await userEvent.click(screen.getByRole('link', { name: 'Lectores' }));
+  const lectores = await screen.findByRole('searchbox', { name: 'Buscar un lector por nombre' });
+  await userEvent.type(lectores, 'ana');
+  expect(screen.getByRole('heading', { name: 'Ana Salazar' })).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Bruno Peña' })).not.toBeInTheDocument();
+  await userEvent.clear(lectores);
+  await userEvent.type(lectores, 'nadie');
+  expect(screen.getByText('Ningún lector coincide con «nadie».')).toBeInTheDocument();
+});
+
 test('un catálogo parcial no dibuja estantes vacíos', async () => {
   server.use(http.get(urlLibros(), () => HttpResponse.json(
     listarLibros().filter((libro) => libro.genero === 'Cuento'),

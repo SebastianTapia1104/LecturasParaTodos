@@ -20,12 +20,33 @@ export function textoCopias(libro) {
   return `${prestadas} · ${textoDisponibles}`;
 }
 
-export function librosVisibles(libros, genero) {
+export function normalizarBusqueda(texto) {
+  return String(texto || '')
+    .trim()
+    .toLocaleLowerCase('es')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+export function coincideNombre(nombre, consulta) {
+  const busqueda = normalizarBusqueda(consulta);
+  if (!busqueda) return true;
+  return normalizarBusqueda(nombre).includes(busqueda);
+}
+
+function delGenero(libros, genero, consulta) {
+  return libros.filter((libro) => (
+    libro.genero === genero && coincideNombre(libro.titulo, consulta)
+  ));
+}
+
+export function librosVisibles(libros, genero, consulta = '') {
   if (genero && genero !== 'Todos') {
-    return libros.filter((libro) => libro.genero === genero).slice(0, LIMITE_POR_GENERO);
+    return delGenero(libros, genero, consulta).slice(0, LIMITE_POR_GENERO);
   }
   const vistos = new Map();
   return libros.filter((libro) => {
+    if (!coincideNombre(libro.titulo, consulta)) return false;
     const cuenta = vistos.get(libro.genero) || 0;
     if (cuenta >= LIMITE_POR_GENERO) return false;
     vistos.set(libro.genero, cuenta + 1);
@@ -33,9 +54,13 @@ export function librosVisibles(libros, genero) {
   });
 }
 
-export function resumenGenero(libros, genero) {
-  const total = libros.filter((libro) => libro.genero === genero).length;
+export function resumenGenero(libros, genero, consulta = '') {
+  const total = delGenero(libros, genero, consulta).length;
   return { total, visibles: Math.min(total, LIMITE_POR_GENERO) };
+}
+
+export function lectoresVisibles(grupos, consulta) {
+  return grupos.filter((grupo) => coincideNombre(grupo.usuario.nombre, consulta));
 }
 
 export function prestamosDeLibro(prestamos, libroId) {

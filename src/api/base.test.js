@@ -9,10 +9,10 @@ describe('rutas del mock', () => {
   });
 
   test('usa la carpeta de GitHub Pages y le quita la barra final', () => {
-    process.env.PUBLIC_URL = '/lecturas-Sebastian-Tapia-PFY2202/';
-    expect(basePublica()).toBe('/lecturas-Sebastian-Tapia-PFY2202');
-    expect(urlLibros()).toBe('/lecturas-Sebastian-Tapia-PFY2202/api/libros');
-    expect(urlGraphql()).toBe('/lecturas-Sebastian-Tapia-PFY2202/graphql');
+    process.env.PUBLIC_URL = '/LecturasParaTodos/';
+    expect(basePublica()).toBe('/LecturasParaTodos');
+    expect(urlLibros()).toBe('/LecturasParaTodos/api/libros');
+    expect(urlGraphql()).toBe('/LecturasParaTodos/graphql');
   });
 
   test('respeta una carpeta sin barra final y un sitio en la raíz', () => {

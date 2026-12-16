@@ -1,8 +1,10 @@
 import { useDispatch } from 'react-redux';
 import { Link, useParams } from 'react-router-dom';
-import { agruparPorUsuario, textoFecha } from '../formato';
+import { agruparPorUsuario, lectoresVisibles, textoFecha } from '../formato';
 import { useBiblioteca } from '../hooks/useBiblioteca';
+import { escribirBusquedaLectores } from '../store/filtroSlice';
 import { cargarPrestamos } from '../store/prestamosSlice';
+import { Busqueda } from './Busqueda';
 import { Aviso, Cargando } from './Estados';
 
 function TarjetaLector({ grupo }) {
@@ -37,7 +39,7 @@ function TarjetaLector({ grupo }) {
 export function Lectores() {
   const { id } = useParams();
   const dispatch = useDispatch();
-  const { prestamos } = useBiblioteca();
+  const { prestamos, busquedaLectores } = useBiblioteca();
 
   if (prestamos.estado === 'inicial' || prestamos.estado === 'cargando') {
     return <Cargando texto="Cargando los lectores..." />;
@@ -54,7 +56,9 @@ export function Lectores() {
   }
 
   const grupos = agruparPorUsuario(prestamos.items);
-  const visibles = id ? grupos.filter((grupo) => grupo.usuario.id === id) : grupos;
+  const visibles = id
+    ? grupos.filter((grupo) => grupo.usuario.id === id)
+    : lectoresVisibles(grupos, busquedaLectores);
 
   if (id && !visibles.length) {
     return (
@@ -74,6 +78,18 @@ export function Lectores() {
       <p className="mt-3 max-w-2xl text-stone-600">
         Cada ficha reúne el nombre del lector y los libros que tiene ahora: título, autor, ISBN y las fechas del préstamo.
       </p>
+      {!id && (
+        <Busqueda
+          etiqueta="Buscar un lector por nombre"
+          valor={busquedaLectores}
+          onChange={(texto) => dispatch(escribirBusquedaLectores(texto))}
+        />
+      )}
+      {!id && !visibles.length && (
+        <p className="mt-10 text-lg text-stone-600">
+          Ningún lector coincide con «{busquedaLectores.trim()}».
+        </p>
+      )}
       <div className="mt-8 grid gap-5 lg:grid-cols-2">
         {visibles.map((grupo) => <TarjetaLector key={grupo.usuario.id} grupo={grupo} />)}
       </div>

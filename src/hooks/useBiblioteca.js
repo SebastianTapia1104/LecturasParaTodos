@@ -8,11 +8,13 @@ export function useBiblioteca() {
   const libros = useSelector((estado) => estado.libros);
   const prestamos = useSelector((estado) => estado.prestamos);
   const genero = useSelector((estado) => estado.filtro.genero);
+  const busquedaLibros = useSelector((estado) => estado.filtro.busquedaLibros);
+  const busquedaLectores = useSelector((estado) => estado.filtro.busquedaLectores);
 
   useEffect(() => {
     if (libros.estado === 'inicial') dispatch(cargarLibros());
     if (prestamos.estado === 'inicial') dispatch(cargarPrestamos());
   }, [dispatch, libros.estado, prestamos.estado]);
 
-  return { libros, prestamos, genero, dispatch };
+  return { libros, prestamos, genero, busquedaLibros, busquedaLectores, dispatch };
 }

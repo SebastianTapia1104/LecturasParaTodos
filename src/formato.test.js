@@ -1,6 +1,8 @@
 import {
   agruparPorUsuario,
+  coincideNombre,
   disponiblesDe,
+  lectoresVisibles,
   librosVisibles,
   LIMITE_POR_GENERO,
   prestamosDeLibro,
@@ -49,6 +51,21 @@ test('muestra como máximo diez libros de cada género', () => {
   expect(librosVisibles(libros, 'Novela')).toHaveLength(10);
   expect(librosVisibles(libros, 'Poesía')).toEqual([]);
   expect(resumenGenero(libros, 'Novela')).toEqual({ total: 13, visibles: 10 });
+});
+
+test('la búsqueda compara el nombre sin mirar mayúsculas ni acentos', () => {
+  const coleccion = [
+    { id: '1', genero: 'Poesía', titulo: 'Antología de Navidad' },
+    { id: '2', genero: 'Novela', titulo: 'Rayuela' },
+  ];
+  expect(coincideNombre('Poesía', ' poesia ')).toBe(true);
+  expect(coincideNombre('Rayuela', '')).toBe(true);
+  expect(librosVisibles(coleccion, 'Todos', 'NAVIDAD').map((libro) => libro.id)).toEqual(['1']);
+  expect(resumenGenero(coleccion, 'Poesía', 'navidad')).toEqual({ total: 1, visibles: 1 });
+  expect(lectoresVisibles([
+    { usuario: { id: 'a', nombre: 'Ana Salazar' } },
+    { usuario: { id: 'b', nombre: 'Bruno Peña' } },
+  ], 'pena').map((grupo) => grupo.usuario.id)).toEqual(['b']);
 });
 
 test('agrupa los préstamos por lector', () => {

@@ -4,7 +4,8 @@ import { GENEROS, librosVisibles, prestamosDeLibro, resumenGenero, textoCopias, 
 import { useBiblioteca } from '../hooks/useBiblioteca';
 import { cargarLibros } from '../store/librosSlice';
 import { cargarPrestamos } from '../store/prestamosSlice';
-import { elegirGenero } from '../store/filtroSlice';
+import { elegirGenero, escribirBusquedaLibros } from '../store/filtroSlice';
+import { Busqueda } from './Busqueda';
 import { Aviso, Cargando } from './Estados';
 import { Portada } from './Portada';
 
@@ -16,7 +17,7 @@ function lectoresDe(libroId, prestamos) {
 
 export function Catalogo() {
   const dispatch = useDispatch();
-  const { libros, prestamos, genero } = useBiblioteca();
+  const { libros, prestamos, genero, busquedaLibros } = useBiblioteca();
 
   if (libros.estado === 'inicial' || libros.estado === 'cargando') {
     return <Cargando texto="Cargando el catálogo..." />;
@@ -32,7 +33,15 @@ export function Catalogo() {
     );
   }
 
+  const consulta = busquedaLibros;
   const generos = genero === 'Todos' ? GENEROS : [genero];
+  const estantes = generos
+    .map((nombre) => ({
+      nombre,
+      resumen: resumenGenero(libros.items, nombre, consulta),
+      visibles: librosVisibles(libros.items, nombre, consulta),
+    }))
+    .filter((estante) => estante.resumen.total > 0);
   const lectores = prestamos.estado === 'listo'
     ? new Set(prestamos.items.map((prestamo) => prestamo.usuario.id)).size
     : null;
@@ -61,6 +70,11 @@ export function Catalogo() {
           />
         </div>
       )}
+      <Busqueda
+        etiqueta="Buscar un libro por nombre"
+        valor={busquedaLibros}
+        onChange={(texto) => dispatch(escribirBusquedaLibros(texto))}
+      />
       <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar por género">
         {['Todos', ...GENEROS].map((opcion) => (
           <button
@@ -74,12 +88,13 @@ export function Catalogo() {
           </button>
         ))}
       </div>
+      {!estantes.length && (
+        <p className="mt-10 text-lg text-stone-600">
+          Ningún libro coincide con «{consulta.trim()}».
+        </p>
+      )}
       <div className="mt-10 space-y-12">
-        {generos.map((nombre) => {
-          const resumen = resumenGenero(libros.items, nombre);
-          const visibles = librosVisibles(libros.items, nombre);
-          if (!resumen.total) return null;
-          return (
+        {estantes.map(({ nombre, resumen, visibles }) => (
             <section key={nombre} aria-labelledby={`genero-${nombre}`}>
               <div className="mb-4 flex items-end justify-between gap-4">
                 <h2 id={`genero-${nombre}`} className="font-serif text-3xl text-pino">{nombre}</h2>
@@ -113,8 +128,7 @@ export function Catalogo() {
                 ))}
               </ul>
             </section>
-          );
-        })}
+        ))}
       </div>
     </div>
   );

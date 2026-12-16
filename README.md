@@ -10,6 +10,7 @@ La página usa fondo crema, cabecera verde, franja bordó y tarjetas blancas, en
 - Los préstamos activos se consultan con GraphQL, en `POST /graphql`, operación `PrestamosActivos`. La respuesta trae el nombre del lector, el libro (título, autor, ISBN) y las fechas de préstamo y devolución.
 - La pantalla junta las dos respuestas. En el catálogo, cada tarjeta muestra las copias prestadas y disponibles, y el nombre de quien tiene un ejemplar ahora.
 - El filtro por género deja un solo estante. Novela tiene 12 títulos y la página muestra 10. Los otros géneros tienen menos de diez y se ven completos.
+- En el catálogo hay una búsqueda por el nombre del libro, y en Lectores otra por el nombre de la persona. No distinguen mayúsculas ni acentos, y el texto escrito se conserva al cambiar de página.
 - La navegación está en React Router: catálogo, ficha del libro, lectores, ficha de un lector y página no encontrada.
 - El filtro elegido queda en Redux, así que sigue activo al abrir un libro y volver al catálogo.
 - Muestra carga, un libro o lector que no existe, y errores de REST o GraphQL con un botón para reintentar.
@@ -56,14 +57,14 @@ npm run test:coverage
 
 El umbral del proyecto exige al menos 70% en sentencias, funciones y líneas. La actividad pide ese mismo mínimo.
 
-La salida de la última ejecución está en `evidencias/npm-test-coverage.txt`: 10 suites y 30 pruebas aprobadas.
+La salida de la última ejecución está en `evidencias/npm-test-coverage.txt`: 10 suites y 33 pruebas aprobadas.
 
 | Aspecto | Resultado |
 |---|---|
-| Sentencias (Stmts) | 97.15% |
-| Funciones (Funcs) | 99% |
-| Líneas (Lines) | 99.19% |
-| Ramas (Branch) | 92.89% |
+| Sentencias (Stmts) | 97.33% |
+| Funciones (Funcs) | 99.13% |
+| Líneas (Lines) | 99.25% |
+| Ramas (Branch) | 93.36% |
 
 ### End to end
 
@@ -75,6 +76,7 @@ Cypress, en `cypress/e2e/lecturas.cy.js`, abre la aplicación en el navegador y 
 4. Crimen y castigo aparece sin copias y con las dos personas que lo tienen.
 5. Lectores reúne los libros de Ana Salazar y abre su ficha.
 6. Una ruta inexistente se explica, y el filtro de Poesía sigue activo al volver de una ficha.
+7. La búsqueda deja solo El cascanueces en el catálogo y solo Ana Salazar entre los lectores.
 
 Con la aplicación ya iniciada (`npm start`):
 
@@ -89,14 +91,14 @@ npm run start:cobertura
 npm run e2e
 ```
 
-`start:cobertura` usa CRACO para agregar istanbul solo en ese arranque. `npm start` y `npm test` no instrumentan el código. La salida de la última ejecución está en `evidencias/npm-run-e2e.txt`: 6 pruebas aprobadas.
+`start:cobertura` usa CRACO para agregar istanbul solo en ese arranque. `npm start` y `npm test` no instrumentan el código. La salida de la última ejecución está en `evidencias/npm-run-e2e.txt`: 7 pruebas aprobadas.
 
 | Aspecto | Cobertura end to end |
 |---|---|
-| Sentencias (Stmts) | 77.14% |
-| Funciones (Funcs) | 82.17% |
-| Líneas (Lines) | 78.62% |
-| Ramas (Branch) | 70.14% |
+| Sentencias (Stmts) | 78.26% |
+| Funciones (Funcs) | 84.34% |
+| Líneas (Lines) | 79.69% |
+| Ramas (Branch) | 69.91% |
 
 ## Cómo verlo en local
 
@@ -105,12 +107,12 @@ npm install
 npm start
 ```
 
-Con el `homepage` del proyecto, la aplicación queda en http://localhost:3000/lecturas-Sebastian-Tapia-PFY2202/
+Con el `homepage` del proyecto, la aplicación queda en http://localhost:3000/LecturasParaTodos/
 
 La primera visita necesita la barra final de esa ruta. Si se abre sin ella, la página la agrega para que el service worker pueda interceptar el catálogo y los préstamos.
 
 ## GitHub Pages
 
-El repositorio todavía no está creado. El `homepage` ya apunta al nombre previsto: `lecturas-Sebastian-Tapia-PFY2202`, en la cuenta SebastianTapia1104. Cuando se publique, el sitio quedaría en https://SebastianTapia1104.github.io/lecturas-Sebastian-Tapia-PFY2202/
+El repositorio es [LecturasParaTodos](https://github.com/SebastianTapia1104/LecturasParaTodos). El sitio publicado queda en https://SebastianTapia1104.github.io/LecturasParaTodos/
 
 `npm run deploy` genera la compilación, copia `index.html` como `404.html` para que las rutas sigan funcionando al recargar, y la publica en la rama `gh-pages`.

@@ -2,7 +2,7 @@
   "name": "lecturaparatodos",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://SebastianTapia1104.github.io/lecturas-Sebastian-Tapia-PFY2202",
+  "homepage": "https://SebastianTapia1104.github.io/LecturasParaTodos",
   "dependencies": {
     "@apollo/client": "^4.3.11",
     "@reduxjs/toolkit": "^2.16.0",

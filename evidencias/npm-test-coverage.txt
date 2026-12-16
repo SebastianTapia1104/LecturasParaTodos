@@ -2,20 +2,20 @@
 > lecturaparatodos@0.1.0 test:coverage
 > react-scripts test --coverage --watchAll=false
 
-PASS src/api/validacion.test.js
-PASS src/api/base.test.js
-PASS src/formato.test.js
-PASS src/store/store.test.js
-PASS src/apollo/cliente.test.js
-PASS src/mocks/handlers.test.js
-PASS src/api/libros.test.js
-PASS src/api/prestamos.test.js
-PASS src/componentes/Estados.test.js
-PASS src/App.integracion.test.js (6.418 s)
+PASS src/api/base.test.js (8.058 s)
+PASS src/api/validacion.test.js (7.953 s)
+PASS src/store/store.test.js (8.224 s)
+PASS src/api/prestamos.test.js (8.219 s)
+PASS src/formato.test.js (8.087 s)
+PASS src/api/libros.test.js (8.218 s)
+PASS src/mocks/handlers.test.js (7.865 s)
+PASS src/componentes/Estados.test.js (8.624 s)
+PASS src/apollo/cliente.test.js (8.175 s)
+PASS src/App.integracion.test.js (12.515 s)
 --------------------|---------|----------|---------|---------|-------------------
 File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 --------------------|---------|----------|---------|---------|-------------------
-All files           |   97.15 |    92.89 |      99 |   99.19 |                   
+All files           |   97.33 |    93.36 |   99.13 |   99.25 |                   
  src                |     100 |      100 |     100 |     100 |                   
   App.js            |     100 |      100 |     100 |     100 |                   
   formato.js        |     100 |      100 |     100 |     100 |                   
@@ -26,11 +26,12 @@ All files           |   97.15 |    92.89 |      99 |   99.19 |
   validacion.js     |     100 |    97.43 |     100 |     100 | 41                
  src/apollo         |     100 |    85.71 |     100 |     100 |                   
   cliente.js        |     100 |    85.71 |     100 |     100 | 14-16             
- src/componentes    |     100 |    98.66 |     100 |     100 |                   
+ src/componentes    |     100 |    98.75 |     100 |     100 |                   
+  Busqueda.js       |     100 |      100 |     100 |     100 |                   
   Catalogo.js       |     100 |      100 |     100 |     100 |                   
   DetalleLibro.js   |     100 |      100 |     100 |     100 |                   
   Estados.js        |     100 |      100 |     100 |     100 |                   
-  Lectores.js       |     100 |    94.44 |     100 |     100 | 15                
+  Lectores.js       |     100 |    95.65 |     100 |     100 | 17                
   Portada.js        |     100 |      100 |     100 |     100 |                   
  src/graphql        |     100 |      100 |     100 |     100 |                   
   consultas.js      |     100 |      100 |     100 |     100 |                   
@@ -40,7 +41,7 @@ All files           |   97.15 |    92.89 |      99 |   99.19 |
   datos.js          |     100 |      100 |    87.5 |     100 |                   
   handlers.js       |     100 |      100 |     100 |     100 |                   
   server.js         |     100 |      100 |     100 |     100 |                   
- src/store          |   90.62 |       60 |     100 |     100 |                   
+ src/store          |    90.9 |       60 |     100 |     100 |                   
   filtroSlice.js    |     100 |      100 |     100 |     100 |                   
   librosSlice.js    |   88.88 |       60 |     100 |     100 | 15-47             
   prestamosSlice.js |   88.88 |       60 |     100 |     100 | 15-47             
@@ -48,7 +49,7 @@ All files           |   97.15 |    92.89 |      99 |   99.19 |
 --------------------|---------|----------|---------|---------|-------------------
 
 Test Suites: 10 passed, 10 total
-Tests:       30 passed, 30 total
+Tests:       33 passed, 33 total
 Snapshots:   0 total
-Time:        9.44 s
+Time:        18.506 s
 Ran all test suites.
