@@ -1,0 +1,54 @@
+
+> lecturaparatodos@0.1.0 test:coverage
+> react-scripts test --coverage --watchAll=false
+
+PASS src/api/validacion.test.js
+PASS src/api/base.test.js
+PASS src/formato.test.js
+PASS src/store/store.test.js
+PASS src/apollo/cliente.test.js
+PASS src/mocks/handlers.test.js
+PASS src/api/libros.test.js
+PASS src/api/prestamos.test.js
+PASS src/componentes/Estados.test.js
+PASS src/App.integracion.test.js (6.418 s)
+--------------------|---------|----------|---------|---------|-------------------
+File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+--------------------|---------|----------|---------|---------|-------------------
+All files           |   97.15 |    92.89 |      99 |   99.19 |                   
+ src                |     100 |      100 |     100 |     100 |                   
+  App.js            |     100 |      100 |     100 |     100 |                   
+  formato.js        |     100 |      100 |     100 |     100 |                   
+ src/api            |   93.75 |    92.98 |     100 |   93.75 |                   
+  base.js           |     100 |      100 |     100 |     100 |                   
+  libros.js         |     100 |      100 |     100 |     100 |                   
+  prestamos.js      |   77.77 |       70 |     100 |   77.77 | 12,17             
+  validacion.js     |     100 |    97.43 |     100 |     100 | 41                
+ src/apollo         |     100 |    85.71 |     100 |     100 |                   
+  cliente.js        |     100 |    85.71 |     100 |     100 | 14-16             
+ src/componentes    |     100 |    98.66 |     100 |     100 |                   
+  Catalogo.js       |     100 |      100 |     100 |     100 |                   
+  DetalleLibro.js   |     100 |      100 |     100 |     100 |                   
+  Estados.js        |     100 |      100 |     100 |     100 |                   
+  Lectores.js       |     100 |    94.44 |     100 |     100 | 15                
+  Portada.js        |     100 |      100 |     100 |     100 |                   
+ src/graphql        |     100 |      100 |     100 |     100 |                   
+  consultas.js      |     100 |      100 |     100 |     100 |                   
+ src/hooks          |     100 |      100 |     100 |     100 |                   
+  useBiblioteca.js  |     100 |      100 |     100 |     100 |                   
+ src/mocks          |     100 |      100 |   91.66 |     100 |                   
+  datos.js          |     100 |      100 |    87.5 |     100 |                   
+  handlers.js       |     100 |      100 |     100 |     100 |                   
+  server.js         |     100 |      100 |     100 |     100 |                   
+ src/store          |   90.62 |       60 |     100 |     100 |                   
+  filtroSlice.js    |     100 |      100 |     100 |     100 |                   
+  librosSlice.js    |   88.88 |       60 |     100 |     100 | 15-47             
+  prestamosSlice.js |   88.88 |       60 |     100 |     100 | 15-47             
+  store.js          |     100 |      100 |     100 |     100 |                   
+--------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 10 passed, 10 total
+Tests:       30 passed, 30 total
+Snapshots:   0 total
+Time:        9.44 s
+Ran all test suites.

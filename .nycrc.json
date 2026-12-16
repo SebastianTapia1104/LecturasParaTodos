@@ -1,0 +1,13 @@
+{
+  "include": ["src/**/*.js"],
+  "exclude": [
+    "src/**/*.test.js",
+    "src/index.js",
+    "src/setupTests.js",
+    "src/reportWebVitals.js",
+    "src/mocks/browser.js",
+    "src/mocks/server.js"
+  ],
+  "reporter": ["text", "text-summary"],
+  "all": true
+}

@@ -1,0 +1,104 @@
+
+
+====================================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.6.0                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v22.17.0 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          1 found (lecturas.cy.js)                                                       │
+  │ Searched:       cypress/e2e/**/*.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  lecturas.cy.js                                                                  (1 of 1)
+
+
+  Lecturas para Todos
+    √ muestra el catálogo, las copias y un máximo de diez novelas (1276ms)
+    √ filtra por género y oculta el resto de los estantes (598ms)
+    √ abre un libro y muestra ISBN, lectores y fechas de préstamo (593ms)
+    √ muestra un libro agotado con las dos personas que lo tienen (578ms)
+    √ reúne en Lectores el nombre y los libros que cada persona tiene (701ms)
+--------------------|---------|----------|---------|---------|-------------------
+File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+--------------------|---------|----------|---------|---------|-------------------
+All files           |   77.14 |    70.14 |   82.17 |   78.62 |                   
+ src                |   86.95 |    78.94 |      96 |   87.71 |                   
+  App.js            |     100 |    92.85 |     100 |     100 | 110               
+  formato.js        |   79.06 |    70.83 |   93.33 |   78.78 | 27-32,50          
+ src/api            |   71.87 |    73.68 |     100 |   71.87 |                   
+  base.js           |     100 |       50 |     100 |     100 | 5-6               
+  libros.js         |   63.63 |       50 |     100 |   63.63 | 9,12,18,21        
+  prestamos.js      |   44.44 |       10 |     100 |   44.44 | 12,16-22          
+  validacion.js     |     100 |    94.87 |     100 |     100 | 40-41             
+ src/apollo         |   66.66 |       50 |      50 |   66.66 |                   
+  cliente.js        |   66.66 |       50 |      50 |   66.66 | 6,20,27,31,35     
+ src/componentes    |   78.12 |    81.33 |      72 |   79.66 |                   
+  Catalogo.js       |      80 |    83.33 |   77.77 |   86.36 | 25-30,60          
+  DetalleLibro.js   |      75 |     87.5 |      60 |   73.33 | 20-25,30,69       
+  Estados.js        |      50 |        0 |      50 |      50 | 8,38              
+  Lectores.js       |   82.35 |    83.33 |   83.33 |   81.25 | 46-51,60          
+  Portada.js        |     100 |      100 |     100 |     100 |                   
+ src/graphql        |     100 |      100 |     100 |     100 |                   
+  consultas.js      |     100 |      100 |     100 |     100 |                   
+ src/hooks          |     100 |      100 |     100 |     100 |                   
+  useBiblioteca.js  |     100 |      100 |     100 |     100 |                   
+ src/mocks          |   95.45 |    66.66 |   91.66 |     100 |                   
+  datos.js          |     100 |      100 |    87.5 |     100 |                   
+  handlers.js       |      90 |       50 |     100 |     100 | 6                 
+ src/store          |   59.37 |       10 |   57.89 |   65.51 |                   
+  filtroSlice.js    |      75 |      100 |      50 |      75 | 11                
+  librosSlice.js    |   62.96 |       10 |    62.5 |   70.83 | 8,18-19,30,45-47  
+  prestamosSlice.js |   62.96 |       10 |    62.5 |   70.83 | 8,18-19,30,45-47  
+  store.js          |   16.66 |      100 |       0 |   16.66 | 15-19             
+--------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 77.14% ( 216/280 )
+Branches     : 70.14% ( 148/211 )
+Functions    : 82.17% ( 83/101 )
+Lines        : 78.62% ( 195/248 )
+================================================================================
+    √ explica una ruta que no existe y conserva el filtro al volver de una ficha (747ms)
+
+
+  6 passing (5s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      6                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     5 seconds                                                                        │
+  │ Spec Ran:     lecturas.cy.js                                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+====================================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  lecturas.cy.js                           00:05        6        6        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:05        6        6        -        -        -  
+

@@ -1,0 +1,64 @@
+export const GENEROS = ['Novela', 'Cuento', 'Infantil', 'Poesía', 'Ciencia ficción'];
+export const LIMITE_POR_GENERO = 10;
+
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+export function textoFecha(iso) {
+  if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return 'Fecha desconocida';
+  const [anio, mes, dia] = iso.split('-');
+  return `${Number(dia)} ${MESES[Number(mes) - 1]} ${anio}`;
+}
+
+export function disponiblesDe(libro) {
+  return libro.copias - libro.prestadas;
+}
+
+export function textoCopias(libro) {
+  const disponibles = disponiblesDe(libro);
+  const prestadas = libro.prestadas === 1 ? '1 prestada' : `${libro.prestadas} prestadas`;
+  const textoDisponibles = disponibles === 1 ? '1 disponible' : `${disponibles} disponibles`;
+  return `${prestadas} · ${textoDisponibles}`;
+}
+
+export function librosVisibles(libros, genero) {
+  if (genero && genero !== 'Todos') {
+    return libros.filter((libro) => libro.genero === genero).slice(0, LIMITE_POR_GENERO);
+  }
+  const vistos = new Map();
+  return libros.filter((libro) => {
+    const cuenta = vistos.get(libro.genero) || 0;
+    if (cuenta >= LIMITE_POR_GENERO) return false;
+    vistos.set(libro.genero, cuenta + 1);
+    return true;
+  });
+}
+
+export function resumenGenero(libros, genero) {
+  const total = libros.filter((libro) => libro.genero === genero).length;
+  return { total, visibles: Math.min(total, LIMITE_POR_GENERO) };
+}
+
+export function prestamosDeLibro(prestamos, libroId) {
+  return prestamos.filter((prestamo) => prestamo.libro.id === libroId);
+}
+
+export function textoLectores(prestamos) {
+  if (!prestamos.length) return 'Nadie tiene una copia en este momento.';
+  const nombres = prestamos.map((prestamo) => prestamo.usuario.nombre);
+  if (nombres.length === 1) return nombres[0];
+  if (nombres.length === 2) return `${nombres[0]} y ${nombres[1]}`;
+  return `${nombres.slice(0, 2).join(', ')} y ${nombres.length - 2} más`;
+}
+
+export function agruparPorUsuario(prestamos) {
+  const mapa = new Map();
+  prestamos.forEach((prestamo) => {
+    const actual = mapa.get(prestamo.usuario.id) || {
+      usuario: prestamo.usuario,
+      prestamos: [],
+    };
+    actual.prestamos.push(prestamo);
+    mapa.set(prestamo.usuario.id, actual);
+  });
+  return [...mapa.values()].sort((a, b) => a.usuario.nombre.localeCompare(b.usuario.nombre, 'es'));
+}

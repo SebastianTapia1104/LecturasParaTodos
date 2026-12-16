@@ -1,70 +1,116 @@
-# Getting Started with Create React App
+# Lecturas para Todos
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Biblioteca de diciembre hecha con React. Quien entra mira el catálogo, filtra por género y abre un libro para ver cuántas copias quedan y quién las tiene. También puede recorrer a los lectores y los préstamos activos de cada uno. No hay inicio de sesión ni formularios: la página solo muestra información. No hay un backend real. Mock Service Worker intercepta las peticiones en el navegador.
 
-## Available Scripts
+La página usa fondo crema, cabecera verde, franja bordó y tarjetas blancas, en la línea de una librería, con la temporada de Navidad en el logo, la franja y las portadas.
 
-In the project directory, you can run:
+## Qué hace
 
-### `npm start`
+- Lista los libros con `GET /api/libros`. Cada título trae género, autor, ISBN, copias y cuántas están prestadas. Esa parte usa REST.
+- Los préstamos activos se consultan con GraphQL, en `POST /graphql`, operación `PrestamosActivos`. La respuesta trae el nombre del lector, el libro (título, autor, ISBN) y las fechas de préstamo y devolución.
+- La pantalla junta las dos respuestas. En el catálogo, cada tarjeta muestra las copias prestadas y disponibles, y el nombre de quien tiene un ejemplar ahora.
+- El filtro por género deja un solo estante. Novela tiene 12 títulos y la página muestra 10. Los otros géneros tienen menos de diez y se ven completos.
+- La navegación está en React Router: catálogo, ficha del libro, lectores, ficha de un lector y página no encontrada.
+- El filtro elegido queda en Redux, así que sigue activo al abrir un libro y volver al catálogo.
+- Muestra carga, un libro o lector que no existe, y errores de REST o GraphQL con un botón para reintentar.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Rutas
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Ruta | Contenido |
+|---|---|
+| `/` | Catálogo, filtro por género y como máximo diez libros por estante |
+| `/libros/cuento-de-navidad` | ISBN, copias, lectores y fechas del préstamo |
+| `/libros/crimen` | Libro sin copias disponibles |
+| `/lectores` | Cada lector con los libros que tiene ahora |
+| `/lectores/ana` | Los cuatro préstamos de Ana Salazar |
+| `/fuera` | Página no encontrada |
 
-### `npm test`
+## Calidad del código
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+ESLint revisa `src` con las reglas de Create React App y la regla `no-console` en aviso. La configuración está en `eslintConfig` dentro de `package.json` (`react-app` y `react-app/jest`). El comando falla si aparece un aviso o un error:
 
-### `npm run build`
+```bash
+npm run lint
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+La salida de la última ejecución está en `evidencias/npm-run-lint.txt`. Terminó sin avisos.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Pruebas
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Hay dos niveles, y los dos usan el mismo mock.
 
-### `npm run eject`
+### Unitarias e integradas
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Jest ejecuta las pruebas. React Testing Library recorre la pantalla como lo haría una persona: mira el catálogo, filtra, abre un libro, entra a un lector y revisa los avisos de error. MSW, en `src/mocks/server.js`, responde el listado REST y la consulta GraphQL.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Las pruebas están agrupadas por pieza:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- `src/api`, `src/apollo`, `src/formato` y `src/store` revisan las respuestas, el formato y el estado.
+- `src/componentes` revisa la carga y los avisos.
+- `src/App.integracion.test.js` recorre los flujos completos, incluido un catálogo que falla y un estante que no debe dibujarse vacío.
+- `src/mocks` revisa que las copias prestadas coincidan con los préstamos.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm run test:coverage
+```
 
-## Learn More
+El umbral del proyecto exige al menos 70% en sentencias, funciones y líneas. La actividad pide ese mismo mínimo.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+La salida de la última ejecución está en `evidencias/npm-test-coverage.txt`: 10 suites y 30 pruebas aprobadas.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+| Aspecto | Resultado |
+|---|---|
+| Sentencias (Stmts) | 97.15% |
+| Funciones (Funcs) | 99% |
+| Líneas (Lines) | 99.19% |
+| Ramas (Branch) | 92.89% |
 
-### Code Splitting
+### End to end
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Cypress, en `cypress/e2e/lecturas.cy.js`, abre la aplicación en el navegador y hace seis recorridos. El service worker de MSW responde dentro de esa misma página:
 
-### Analyzing the Bundle Size
+1. El catálogo muestra ISBN, copias y un máximo de diez novelas.
+2. El filtro de Cuento deja solo ese estante.
+3. La ficha de Cuento de Navidad muestra autor, ISBN, lectores y fechas.
+4. Crimen y castigo aparece sin copias y con las dos personas que lo tienen.
+5. Lectores reúne los libros de Ana Salazar y abre su ficha.
+6. Una ruta inexistente se explica, y el filtro de Poesía sigue activo al volver de una ficha.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Con la aplicación ya iniciada (`npm start`):
 
-### Making a Progressive Web App
+```bash
+npm run e2e
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+La actividad pide más del 50% de cobertura en las pruebas end to end. Para medirla, el servidor tiene que arrancar instrumentado y, en otra terminal, correr Cypress:
 
-### Advanced Configuration
+```bash
+npm run start:cobertura
+npm run e2e
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+`start:cobertura` usa CRACO para agregar istanbul solo en ese arranque. `npm start` y `npm test` no instrumentan el código. La salida de la última ejecución está en `evidencias/npm-run-e2e.txt`: 6 pruebas aprobadas.
 
-### Deployment
+| Aspecto | Cobertura end to end |
+|---|---|
+| Sentencias (Stmts) | 77.14% |
+| Funciones (Funcs) | 82.17% |
+| Líneas (Lines) | 78.62% |
+| Ramas (Branch) | 70.14% |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Cómo verlo en local
 
-### `npm run build` fails to minify
+```bash
+npm install
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Con el `homepage` del proyecto, la aplicación queda en http://localhost:3000/lecturas-Sebastian-Tapia-PFY2202/
+
+La primera visita necesita la barra final de esa ruta. Si se abre sin ella, la página la agrega para que el service worker pueda interceptar el catálogo y los préstamos.
+
+## GitHub Pages
+
+El repositorio todavía no está creado. El `homepage` ya apunta al nombre previsto: `lecturas-Sebastian-Tapia-PFY2202`, en la cuenta SebastianTapia1104. Cuando se publique, el sitio quedaría en https://SebastianTapia1104.github.io/lecturas-Sebastian-Tapia-PFY2202/
+
+`npm run deploy` genera la compilación, copia `index.html` como `404.html` para que las rutas sigan funcionando al recargar, y la publica en la rama `gh-pages`.
