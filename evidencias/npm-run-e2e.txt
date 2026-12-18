@@ -1,6 +1,10 @@
 
+> lecturaparatodos@0.1.0 e2e
+> cypress run
 
-====================================================================================================
+
+
+================================================================================
 
   (Run Starting)
 
@@ -25,12 +29,12 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
 
 
   Lecturas para Todos
-    √ muestra el catálogo, las copias y un máximo de diez novelas (1585ms)
-    √ filtra por género y oculta el resto de los estantes (733ms)
-    √ abre un libro y muestra ISBN, lectores y fechas de préstamo (681ms)
-    √ muestra un libro agotado con las dos personas que lo tienen (637ms)
-    √ reúne en Lectores el nombre y los libros que cada persona tiene (789ms)
-    √ busca un libro y un lector por nombre (1631ms)
+    √ muestra el catálogo, las copias y un máximo de diez novelas (1364ms)
+    √ filtra por género y oculta el resto de los estantes (583ms)
+    √ abre un libro y muestra ISBN, lectores y fechas de préstamo (571ms)
+    √ muestra un libro agotado con las dos personas que lo tienen (588ms)
+    √ reúne en Lectores el nombre y los libros que cada persona tiene (697ms)
+    √ busca un libro y un lector por nombre (1377ms)
 --------------------|---------|----------|---------|---------|-------------------
 File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 --------------------|---------|----------|---------|---------|-------------------
@@ -72,10 +76,10 @@ Branches     : 69.91% ( 158/226 )
 Functions    : 84.34% ( 97/115 )
 Lines        : 79.69% ( 212/266 )
 ================================================================================
-    √ explica una ruta que no existe y conserva el filtro al volver de una ficha (803ms)
+    √ explica una ruta que no existe y conserva el filtro al volver de una ficha (720ms)
 
 
-  7 passing (8s)
+  7 passing (6s)
 
 
   (Results)
@@ -88,19 +92,19 @@ Lines        : 79.69% ( 212/266 )
   │ Skipped:      0                                                                                │
   │ Screenshots:  0                                                                                │
   │ Video:        false                                                                            │
-  │ Duration:     7 seconds                                                                        │
+  │ Duration:     6 seconds                                                                        │
   │ Spec Ran:     lecturas.cy.js                                                                   │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
 
 
-====================================================================================================
+================================================================================
 
   (Run Finished)
 
 
        Spec                                              Tests  Passing  Failing  Pending  Skipped  
   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
-  │ ✔  lecturas.cy.js                           00:07        7        7        -        -        - │
+  │ √  lecturas.cy.js                           00:06        7        7        -        -        - │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
-    ✔  All specs passed!                        00:07        7        7        -        -        -  
+    √  All specs passed!                        00:06        7        7        -        -        -  
 
