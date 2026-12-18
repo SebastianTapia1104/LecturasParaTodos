@@ -99,7 +99,7 @@ export function Catalogo() {
                 <h2 id={`genero-${nombre}`} className="font-serif text-3xl text-pino">{nombre}</h2>
                 <p className="text-sm text-stone-500">{visibles.length} de {total} libros</p>
               </div>
-              <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+              <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
                 {visibles.map((libro) => (
                   <li key={libro.id}>
                     <article className="h-full overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
