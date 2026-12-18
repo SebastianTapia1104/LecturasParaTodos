@@ -15,6 +15,10 @@ describe('Lecturas para Todos', () => {
     cy.contains('Ana Salazar y Bruno Peña').should('be.visible');
     cy.contains('10 de 12 libros').should('be.visible');
     cy.contains('La estantería del fondo once').should('not.exist');
+    cy.contains('button', 'Siguiente').click();
+    cy.contains('La estantería del fondo once').should('be.visible');
+    cy.contains('La estantería del fondo doce').should('be.visible');
+    cy.contains('Página 2 de 2').should('be.visible');
   });
 
   it('filtra por género y oculta el resto de los estantes', () => {

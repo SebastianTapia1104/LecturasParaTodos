@@ -90,7 +90,7 @@ export function Lectores() {
           Ningún lector coincide con «{busquedaLectores.trim()}».
         </p>
       )}
-      <div className="mt-8 grid gap-5 lg:grid-cols-2">
+      <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {visibles.map((grupo) => <TarjetaLector key={grupo.usuario.id} grupo={grupo} />)}
       </div>
     </div>

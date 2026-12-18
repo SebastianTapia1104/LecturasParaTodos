@@ -4,6 +4,7 @@ import {
   disponiblesDe,
   lectoresVisibles,
   librosVisibles,
+  paginaGenero,
   LIMITE_POR_GENERO,
   prestamosDeLibro,
   resumenGenero,
@@ -51,6 +52,20 @@ test('muestra como máximo diez libros de cada género', () => {
   expect(librosVisibles(libros, 'Novela')).toHaveLength(10);
   expect(librosVisibles(libros, 'Poesía')).toEqual([]);
   expect(resumenGenero(libros, 'Novela')).toEqual({ total: 13, visibles: 10 });
+});
+
+test('la segunda página de un género muestra los libros que no caben en la primera', () => {
+  const coleccion = Array.from({ length: 12 }, (_, indice) => ({
+    id: `n${indice}`,
+    genero: 'Novela',
+    titulo: `Novela ${indice}`,
+  }));
+  const primera = paginaGenero(coleccion, 'Novela', '', 1);
+  const segunda = paginaGenero(coleccion, 'Novela', '', 2);
+  expect(primera.visibles).toHaveLength(10);
+  expect(primera.paginas).toBe(2);
+  expect(segunda.visibles.map((libro) => libro.id)).toEqual(['n10', 'n11']);
+  expect(paginaGenero(coleccion, 'Novela', '', 9).actual).toBe(2);
 });
 
 test('la búsqueda compara el nombre sin mirar mayúsculas ni acentos', () => {

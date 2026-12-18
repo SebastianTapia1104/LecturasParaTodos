@@ -59,6 +59,20 @@ export function resumenGenero(libros, genero, consulta = '') {
   return { total, visibles: Math.min(total, LIMITE_POR_GENERO) };
 }
 
+export function paginaGenero(libros, genero, consulta = '', pagina = 1) {
+  const lista = delGenero(libros, genero, consulta);
+  const total = lista.length;
+  const paginas = Math.max(1, Math.ceil(total / LIMITE_POR_GENERO));
+  const actual = Math.min(Math.max(Number(pagina) || 1, 1), paginas);
+  const inicio = (actual - 1) * LIMITE_POR_GENERO;
+  return {
+    total,
+    paginas,
+    actual,
+    visibles: lista.slice(inicio, inicio + LIMITE_POR_GENERO),
+  };
+}
+
 export function lectoresVisibles(grupos, consulta) {
   return grupos.filter((grupo) => coincideNombre(grupo.usuario.nombre, consulta));
 }

@@ -24,5 +24,6 @@ test('guarda las búsquedas y las suelta al reiniciar', () => {
     genero: 'Todos',
     busquedaLibros: '',
     busquedaLectores: '',
+    paginas: {},
   });
 });

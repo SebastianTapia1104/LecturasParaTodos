@@ -9,7 +9,7 @@ La página usa fondo crema, cabecera verde, franja bordó y tarjetas blancas, en
 - Lista los libros con `GET /api/libros`. Cada título trae género, autor, ISBN, copias y cuántas están prestadas. Esa parte usa REST.
 - Los préstamos activos se consultan con GraphQL, en `POST /graphql`, operación `PrestamosActivos`. La respuesta trae el nombre del lector, el libro (título, autor, ISBN) y las fechas de préstamo y devolución.
 - La pantalla junta las dos respuestas. En el catálogo, cada tarjeta muestra las copias prestadas y disponibles, y el nombre de quien tiene un ejemplar ahora.
-- El filtro por género deja un solo estante. Novela tiene 12 títulos y la página muestra 10. Los otros géneros tienen menos de diez y se ven completos.
+- El filtro por género deja un solo estante. Cada estante muestra como máximo diez títulos por página. Novela tiene 12, así que la segunda página muestra los dos que faltan.
 - En el catálogo hay una búsqueda por el nombre del libro, y en Lectores otra por el nombre de la persona. No distinguen mayúsculas ni acentos, y el texto escrito se conserva al cambiar de página.
 - La navegación está en React Router: catálogo, ficha del libro, lectores, ficha de un lector y página no encontrada.
 - El filtro elegido queda en Redux, así que sigue activo al abrir un libro y volver al catálogo.

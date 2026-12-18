@@ -23,6 +23,19 @@ test('el catálogo muestra copias, ISBN y quién tiene el libro, con un máximo 
   expect(screen.queryByRole('heading', { name: 'La estantería del fondo doce' })).not.toBeInTheDocument();
 });
 
+test('la página siguiente de Novela muestra los libros que faltaban', async () => {
+  mostrar();
+  expect(await screen.findByText('10 de 12 libros')).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'La estantería del fondo once' })).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Siguiente en Novela' }));
+  expect(screen.getByRole('heading', { name: 'La estantería del fondo once' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'La estantería del fondo doce' })).toBeInTheDocument();
+  expect(screen.getByText('Página 2 de 2')).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Cuento de Navidad' })).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Anterior en Novela' }));
+  expect(screen.getByRole('heading', { name: 'Cuento de Navidad' })).toBeInTheDocument();
+});
+
 test('el filtro de género deja solo ese estante', async () => {
   mostrar();
   await screen.findByRole('heading', { name: 'Cuento de Navidad' });

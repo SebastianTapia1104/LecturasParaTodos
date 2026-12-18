@@ -1,10 +1,10 @@
 import { useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
-import { GENEROS, librosVisibles, prestamosDeLibro, resumenGenero, textoCopias, textoLectores } from '../formato';
+import { GENEROS, paginaGenero, prestamosDeLibro, textoCopias, textoLectores } from '../formato';
 import { useBiblioteca } from '../hooks/useBiblioteca';
 import { cargarLibros } from '../store/librosSlice';
 import { cargarPrestamos } from '../store/prestamosSlice';
-import { elegirGenero, escribirBusquedaLibros } from '../store/filtroSlice';
+import { elegirGenero, elegirPagina, escribirBusquedaLibros } from '../store/filtroSlice';
 import { Busqueda } from './Busqueda';
 import { Aviso, Cargando } from './Estados';
 import { Portada } from './Portada';
@@ -17,7 +17,7 @@ function lectoresDe(libroId, prestamos) {
 
 export function Catalogo() {
   const dispatch = useDispatch();
-  const { libros, prestamos, genero, busquedaLibros } = useBiblioteca();
+  const { libros, prestamos, genero, busquedaLibros, paginas } = useBiblioteca();
 
   if (libros.estado === 'inicial' || libros.estado === 'cargando') {
     return <Cargando texto="Cargando el catálogo..." />;
@@ -38,10 +38,9 @@ export function Catalogo() {
   const estantes = generos
     .map((nombre) => ({
       nombre,
-      resumen: resumenGenero(libros.items, nombre, consulta),
-      visibles: librosVisibles(libros.items, nombre, consulta),
+      ...paginaGenero(libros.items, nombre, consulta, paginas[nombre]),
     }))
-    .filter((estante) => estante.resumen.total > 0);
+    .filter((estante) => estante.total > 0);
   const lectores = prestamos.estado === 'listo'
     ? new Set(prestamos.items.map((prestamo) => prestamo.usuario.id)).size
     : null;
@@ -54,7 +53,7 @@ export function Catalogo() {
       </h1>
       <p className="mt-3 max-w-2xl text-lg text-stone-600">
         Elige un género, mira cuántas copias quedan y quién se llevó un ejemplar.
-        Cada estante muestra como máximo diez títulos.
+        Cada estante muestra diez títulos por página. Si hay más, puedes pasar a la siguiente.
       </p>
       <p className="mt-4 text-sm font-semibold text-pino">
         {libros.items.length} libros en la colección
@@ -94,13 +93,13 @@ export function Catalogo() {
         </p>
       )}
       <div className="mt-10 space-y-12">
-        {estantes.map(({ nombre, resumen, visibles }) => (
+        {estantes.map(({ nombre, total, paginas: totalPaginas, actual, visibles }) => (
             <section key={nombre} aria-labelledby={`genero-${nombre}`}>
               <div className="mb-4 flex items-end justify-between gap-4">
                 <h2 id={`genero-${nombre}`} className="font-serif text-3xl text-pino">{nombre}</h2>
-                <p className="text-sm text-stone-500">{resumen.visibles} de {resumen.total} libros</p>
+                <p className="text-sm text-stone-500">{visibles.length} de {total} libros</p>
               </div>
-              <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
                 {visibles.map((libro) => (
                   <li key={libro.id}>
                     <article className="h-full overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
@@ -127,6 +126,29 @@ export function Catalogo() {
                   </li>
                 ))}
               </ul>
+              {totalPaginas > 1 && (
+                <nav className="mt-4 flex items-center justify-between gap-3" aria-label={`Páginas de ${nombre}`}>
+                  <button
+                    type="button"
+                    aria-label={`Anterior en ${nombre}`}
+                    disabled={actual === 1}
+                    onClick={() => dispatch(elegirPagina({ genero: nombre, pagina: actual - 1 }))}
+                    className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-bold text-tinta disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    Anterior
+                  </button>
+                  <p className="text-sm font-semibold text-pino">Página {actual} de {totalPaginas}</p>
+                  <button
+                    type="button"
+                    aria-label={`Siguiente en ${nombre}`}
+                    disabled={actual === totalPaginas}
+                    onClick={() => dispatch(elegirPagina({ genero: nombre, pagina: actual + 1 }))}
+                    className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-bold text-tinta disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    Siguiente
+                  </button>
+                </nav>
+              )}
             </section>
         ))}
       </div>

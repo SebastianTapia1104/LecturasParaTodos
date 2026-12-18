@@ -25,7 +25,7 @@ function Cabecera() {
         <span className="absolute left-[38%] top-5 text-xs text-white/25">❄</span>
         <span className="absolute right-[18%] top-3 text-lg text-white/30">❄</span>
       </div>
-      <div className="relative mx-auto flex max-w-6xl flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative flex w-full flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <Link to="/" className="flex items-center gap-3">
           <img
             src={`${process.env.PUBLIC_URL}/logo-machapa.jpg`}
@@ -77,12 +77,12 @@ function Sitio() {
       </a>
       <Cabecera />
       <div className="bg-baya text-center text-sm font-bold text-white">
-        <p className="mx-auto max-w-6xl px-5 py-2">
+        <p className="w-full px-4 py-2 sm:px-8">
           Temporada de Navidad · la sala de préstamos sigue abierta durante las fiestas
         </p>
       </div>
       <Titulo />
-      <main id="contenido" className="mx-auto w-full max-w-6xl flex-1 px-5 py-10">
+      <main id="contenido" className="w-full flex-1 px-4 py-8 sm:px-8">
         <Routes>
           <Route path="/" element={<Catalogo />} />
           <Route path="/libros/:id" element={<DetalleLibro />} />
@@ -92,7 +92,7 @@ function Sitio() {
         </Routes>
       </main>
       <footer className="border-t border-pino/20 bg-pino text-crema">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex w-full flex-col gap-2 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p className="font-serif text-lg">Lecturas para Todos</p>
           <p className="max-w-md text-sm text-crema/80">
             Biblioteca de diciembre. Elige un libro, mira quién lo tiene y la fecha en que vuelve al estante.
